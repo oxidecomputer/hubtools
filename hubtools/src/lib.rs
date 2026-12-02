@@ -1123,12 +1123,8 @@ impl<D: Default + Digest + FixedOutput> FwidGen<D> for RawHubrisArchive {
                 // image to the end of flash will be unwritten and thus
                 // unreadable.
 
-                let odd = image.len() % LPC55_FLASH_PAGE_SIZE;
-                if odd != 0 {
-                    LPC55_FLASH_PAGE_SIZE - odd
-                } else {
-                    odd
-                }
+                let image_len = image.len();
+                image_len.next_multiple_of(LPC55_FLASH_PAGE_SIZE) - image_len
             }
             Chip::Stm32 => {
                 // On the stm32s flash pages that haven't had any data written to
