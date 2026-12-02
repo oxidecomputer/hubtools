@@ -1122,7 +1122,13 @@ impl<D: Default + Digest + FixedOutput> FwidGen<D> for RawHubrisArchive {
                 // flash on this chip means all pages from the end of the hubris
                 // image to the end of flash will be unwritten and thus
                 // unreadable.
-                LPC55_FLASH_PAGE_SIZE - image.len() % LPC55_FLASH_PAGE_SIZE
+
+                let odd = image.len() % LPC55_FLASH_PAGE_SIZE;
+                if odd != 0 {
+                    LPC55_FLASH_PAGE_SIZE - odd
+                } else {
+                    odd
+                }
             }
             Chip::Stm32 => {
                 // On the stm32s flash pages that haven't had any data written to
