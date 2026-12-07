@@ -248,7 +248,7 @@ impl RawHubrisImage {
         &mut self,
         signing_certs: Vec<Certificate>,
         root_certs: Vec<Certificate>,
-        private_key: &rsa::RsaPrivateKey,
+        private_key: &rsa::PrivateKey,
         execution_address: u32,
     ) -> Result<(), Error> {
         // Overwrite the image with a signed blob
@@ -905,7 +905,7 @@ impl RawHubrisArchive {
         &mut self,
         signing_certs: Vec<Certificate>,
         root_certs: Vec<Certificate>,
-        private_key: &rsa::RsaPrivateKey,
+        private_key: &rsa::PrivateKey,
         execution_address: u32,
     ) -> Result<(), Error> {
         self.is_lpc55()?;
